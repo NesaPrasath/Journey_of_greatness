@@ -1,4 +1,4 @@
-var url="http://localhost:5000/api/"
+var url="https://jg-service.onrender.com/api/"
 
 async function apiHandler({
   endpoint,
