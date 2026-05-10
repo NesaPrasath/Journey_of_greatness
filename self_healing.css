@@ -8,7 +8,7 @@
 body {
     font-family: 'Poppins', sans-serif;
     background: linear-gradient(to bottom, #FFF6FA, #FDEBF4);
-    color: #333333;
+    color: black;
     line-height: 1.6;
     overflow-x: hidden;
 }
@@ -26,7 +26,6 @@ body {
     --bg-light-pink: #ffbad0;
     --bg-rose: #FDEBF4;
     --text-dark: #333333;
-    --text-gray: #666666;
     --white: #ffffff;
     
     /* Fonts */
@@ -95,7 +94,7 @@ body {
 .nav-link {
     font-family: var(--font-body);
     font-size: 1.25rem;
-    color: var(--text-gray);
+    color: var(--text-dark);
     text-decoration: none;
     position: relative;
     transition: color 0.3s ease;
@@ -518,8 +517,7 @@ body {
 
 .cta-circle {
     position: absolute;
-    border: 4px solid rgba(212, 175, 55, 0.3);
-    border-radius: 50%;
+    opacity: 0.7;
 }
 
 .cta-circle-1 {
@@ -527,13 +525,15 @@ body {
     left: 2.5rem;
     width: 8rem;
     height: 8rem;
+    transform: rotate(45deg);
 }
 
 .cta-circle-2 {
     bottom: 2.5rem;
     right: 2.5rem;
     width: 10rem;
-    height: 10rem;
+    height: 8rem;
+    transform: rotate(45deg);
 }
 
 .cta-glow {

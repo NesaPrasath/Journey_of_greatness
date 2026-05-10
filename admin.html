@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey of Greatness - Meditation & Healing Trust</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Colors */
+            --primary-pink: #ffbad0;
+            --secondary-gold: #D4AF37;
+            --bg-light-pink: #ffbad0;
+            --bg-rose: #FDEBF4;
+            --text-dark: #020202;
+            --text-dark: #0e0d0d;
+            --white: #ffffff;
+            /* Fonts */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(246, 214, 230, 0.3);
+            --shadow-md: 0 4px 16px rgba(246, 214, 230, 0.5);
+            --shadow-lg: 0 8px 32px rgba(246, 214, 230, 0.6);
+            --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--bg-light-pink), var(--bg-rose));
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-intro {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 1rem;
+            border: 1px solid rgba(246, 214, 230, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail:hover {
+            background: var(--white);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--primary-pink), rgba(212, 175, 55, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--secondary-gold);
+        }
+
+        .contact-label {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 12px 40px rgba(246, 214, 230, 0.5);
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-form {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(246, 214, 230, 0.5);
+            border-radius: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: none;
+        }
+/* ==================== BUTTONS ==================== */
+    .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--secondary-gold);
+        color: var(--white);
+        box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        text-align: center;
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--text-dark);
+        border: 2px solid var(--secondary-gold);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(246, 214, 230, 0.2);
+    }
+
+    .btn-small {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-full {
+        width: 100%;
+        justify-content: center;
+    }
+/* ==================== POP-UP ==================== */
+    .popup_wrapper{
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.473);
+        top: 0%;
+        bottom: 0%;
+        right: 0%;
+        left: 0%;
+        justify-content: center;
+        align-items: center;
+        display: none;
+        z-index: 9999;
+    }
+    .popup{
+        background: white;
+        border-radius: 3rem;
+        width: 50%;
+        height: fit-content;
+        padding: 2rem;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 500;
+    }
+
+    .popup-content{
+        padding: 2rem 0rem;
+    }
+
+    .otp_popup_wrapper{
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.473);
+        top: 0%;
+        bottom: 0%;
+        right: 0%;
+        left: 0%;
+        justify-content: center;
+        align-items: center;
+        display: none;
+    }
+    .otp-form{
+         background: white;
+        border-radius: 3rem;
+        width: 25%;
+        height: fit-content;
+        padding: 2rem;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    .popup-button{
+        place-items: center;
+    }
+    .otp-content{
+        padding: 2rem 0rem;
+    }
+
+    #otp-alert{
+        padding-top: 1rem;
+        font-size: medium;
+        /* display: none; */
+        text-align: center;
+    }
+    @media (max-width: 768px){
+            
+        .otp-form{
+            background: white;
+            border-radius: 3rem;
+            width: 75%;
+            height: fit-content;
+            padding: 2rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .contact-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .popup{
+            background: white;
+            border-radius: 3rem;
+            width: 75%;
+            height: fit-content;
+            padding: 2rem;
+            text-align: center;
+            font-size: medium;
+        }
+    }
+
+    /* A slim, elegant top-bar loader */
+    .loader{
+        display: none;
+    }
+    </style>
+</head>
+<body>
+    <div class="contact-form-wrapper">
+        <form id="MeetingForm" class="contact-form">
+            <div class="form-group">
+                <label for="datetime">Session Date</label>
+                <input type="datetime-local" id="datetime" name="datetime" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="Name">Session Name</label>
+                <input type="text" id="Name" name="Name" placeholder="Enter Session Name" required>
+            </div>
+            <div class="form-group">
+                <label for="link">Meeting Link</label>
+                <input type="text" id="link" name="link" placeholder="Enter your meeting link" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+                <i data-lucide="plus"></i>
+                Create Meeting
+            </button>
+        </form>
+    </div>
+    <div class="otp_popup_wrapper">
+        <div class="otp-form">
+            <div class="otp-content">
+                <div class="form-group">
+                    <label for="otp">Enter OTP</label>
+                    <input type="text" id="otp" name="otp" placeholder="Enter otp" maxlength="6" required>
+                </div>
+                <p id="otp-alert"></p>
+            </div>
+            <div class="popup-button"><button id="verify-otp" class="btn btn-primary btn-full">Verify</button></div>
+        </div>
+    </div>
+    <div class="popup_wrapper">
+        <div class="popup">
+            <div class="popup-content"></div>
+            <div class="popup-button">
+                <button id="close-pop" class="btn btn-primary">OK</button>
+                <button id="send-otp" class="btn btn-primary" style="display: none;">Send OTP</button>
+            </div>
+        </div>
+        <div class="loader">
+            <svg width="40" height="40" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" stroke="white">
+                <g fill="none" fill-rule="evenodd">
+                    <g transform="translate(1 1)" stroke-width="3">
+                        <circle stroke-opacity=".2" cx="24" cy="24" r="22"/>
+                        <path d="M24 2c12.15 0 22 9.85 22 22">
+                            <animateTransform
+                                attributeName="transform"
+                                type="rotate"
+                                from="0 24 24"
+                                to="360 24 24"
+                                dur="0.8s"
+                                repeatCount="indefinite" />
+                        </path>
+                    </g>
+                </g>
+        </svg>
+        </div>
+    </div>
+    <!-- Custom JavaScript -->
+    <script src="admin.js"></script>
+    <script src="common.js"></script>
+</body>
+</html>

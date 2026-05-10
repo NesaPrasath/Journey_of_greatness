@@ -9,7 +9,17 @@
             --soft-gold: #D4AF37;
             --gradient-start: #f0a8bf;
             --gradient-end: #e2bccf;
-            --text-dark: #333333;
+            --text-dark: black;
+
+            /* Fonts */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(246, 214, 230, 0.3);
+            --shadow-md: 0 4px 16px rgba(246, 214, 230, 0.5);
+            --shadow-lg: 0 8px 32px rgba(246, 214, 230, 0.6);
+            --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
         }
 
         body {
@@ -430,7 +440,7 @@
             border-radius: 1rem;
             padding: 1rem;
             text-align: center;
-            font-size: 0.875rem;
+            font-size: 1rem;
             font-weight: 500;
         }
 
@@ -479,7 +489,7 @@
         }
 
         .conflict-box p {
-            font-size: 0.75rem;
+            font-size: 0.875rem;
             color: rgba(51, 51, 51, 0.6);
         }
 

@@ -1137,6 +1137,35 @@ body {
     height: 24px;
 }
 
+/* ==================== POP-UP ==================== */
+    .popup_wrapper{
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.473);
+        top: 0%;
+        bottom: 0%;
+        right: 0%;
+        left: 0%;
+        justify-content: center;
+        align-items: center;
+        display: none;
+        z-index: 9999;
+    }
+    .popup{
+        background: white;
+        border-radius: 3rem;
+        width: 50%;
+        height: fit-content;
+        padding: 2rem;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 500;
+    }
+
+    .popup-content{
+        padding: 2rem 0rem;
+    }
+
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
     .hero-container,
@@ -1189,6 +1218,21 @@ body {
     .features-grid {
         grid-template-columns: 1fr;
     }
+    
+    .popup{
+        background: white;
+        border-radius: 3rem;
+        width: 75%;
+        height: fit-content;
+        padding: 2rem;
+        text-align: center;
+        font-size: medium;
+    }
+}
+
+#hlg-session{
+    text-decoration: none;
+    color: var(--white);
 }
 
 

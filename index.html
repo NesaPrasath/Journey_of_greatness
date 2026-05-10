@@ -221,7 +221,7 @@
                         </div>
                     </div>
                     
-                    <button class="btn btn-primary">Join Healing Session</button>
+                    <button class="btn btn-primary"><a id="hlg-session" href="#">Join Healing Session</a></button>
                 </div>
                 
                 <div class="healing-image">
@@ -561,12 +561,35 @@
                     </div>
                 </div>
             </div>
-            
             <div class="footer-bottom">
                 <p>&copy; <span id="currentYear"></span> Journey of Greatness Trust. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <div class="popup_wrapper">
+        <div class="popup">
+            <div class="popup-content"></div>
+            <div class="popup-button"><button id="close-pop" class="btn btn-primary btn-full">OK</button></div>
+        </div>
+        <div class="loader">
+            <svg width="40" height="40" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg" stroke="white">
+                <g fill="none" fill-rule="evenodd">
+                    <g transform="translate(1 1)" stroke-width="3">
+                        <circle stroke-opacity=".2" cx="24" cy="24" r="22"/>
+                        <path d="M24 2c12.15 0 22 9.85 22 22">
+                            <animateTransform
+                                attributeName="transform"
+                                type="rotate"
+                                from="0 24 24"
+                                to="360 24 24"
+                                dur="0.8s"
+                                repeatCount="indefinite" />
+                        </path>
+                    </g>
+                </g>
+        </svg>
+        </div>
+    </div>
 
     <!-- Scroll to Top Button -->
     <button id="scrollToTop" class="scroll-to-top">
@@ -575,5 +598,6 @@
 
     <!-- Custom JavaScript -->
     <script src="script.js"></script>
+    <script src="common.js"></script>
 </body>
 </html>

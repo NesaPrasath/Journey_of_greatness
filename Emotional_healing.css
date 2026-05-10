@@ -8,6 +8,16 @@
   --color-text: #333333;
   --color-white: #ffffff;
   --secondary-gold: #D4AF37;
+
+  /* Fonts */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(246, 214, 230, 0.3);
+    --shadow-md: 0 4px 16px rgba(246, 214, 230, 0.5);
+    --shadow-lg: 0 8px 32px rgba(246, 214, 230, 0.6);
+    --shadow-gold: 0 8px 24px rgba(212, 175, 55, 0.3);
 }
 
 * {
@@ -684,7 +694,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .logo-text {
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.75rem;
     color: var(--text-dark);
 }
 
@@ -695,7 +705,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .nav-link {
     font-family: var(--font-body);
-    font-size: 0.875rem;
+    font-size: 1.25rem;
     color: var(--text-gray);
     text-decoration: none;
     position: relative;

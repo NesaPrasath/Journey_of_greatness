@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Create floating particles in hero section
     createFloatingParticles();
-    
     lucide.createIcons();
+    GetSession();
 });
 
 // ==================== NAVIGATION ====================
@@ -75,9 +75,9 @@ scrollToTopBtn.addEventListener('click', () => {
 // ==================== CONTACT FORM ====================
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+    ShowLoader()
     // Get form data
     const formData = {
         name: document.getElementById('name').value,
@@ -86,15 +86,39 @@ contactForm.addEventListener('submit', (e) => {
         message: document.getElementById('message').value
     };
     
-    // Log form data (in a real application, you would send this to a server)
-    console.log('Form submitted:', formData);
-    
-    // Show success message (you can customize this)
-    alert('Thank you for your message! We will get back to you soon.');
-    
+    await apiHandler({endpoint:"contact",onSuccess:(result)=>{
+        HideLoader()
+        if(result.success){
+            ShowPopUp("Message sent successfully!")
+        }else{
+            ShowPopUp("Something went wrong.Try again later.")
+        }
+    },onFail:()=>{
+        HideLoader()
+        ShowPopUp("Something went wrong.Try again later.")
+    },method:"POST",data:formData})
     // Reset form
     contactForm.reset();
 });
+
+const ShowPopUp=function (message){
+    const wrapper=document.querySelector('.popup_wrapper')
+    const popup=document.querySelector('.popup')
+    const popupcntx=document.querySelector('.popup-content')
+    document.getElementById('close-pop').style.display='block'
+    popupcntx.textContent=message
+    popup.style.display='block'
+    wrapper.style.display='flex';
+}
+
+const ClosePopup=document.getElementById("close-pop")
+
+ClosePopup.addEventListener('click',(e)=>{    
+    const wrapper=document.querySelector('.popup_wrapper')
+    const popup=document.querySelector('.popup-content')
+    wrapper.style.display='none';
+    popup.textContent=''
+})
 
 // ==================== CURRENT YEAR IN FOOTER ====================
 document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -281,6 +305,37 @@ function pagenavigate(e,pagename){
     console.log(e)
     console.log("page name",pagename)
 }
+
+// ==================== GET TODAY SESSION ====================
+
+async function GetSession(){
+    await apiHandler({endpoint:"session/today",onSuccess:(result)=>{
+        const link=result.data?.meeting_link
+        document.getElementById('hlg-session').setAttribute('href',link)
+    },onFail:()=>{
+        document.getElementById('hlg-session').setAttribute('href','#')
+    },method:"GET",headers:{authorization:sessionStorage.getItem('token')}})
+}
+
+// ==================== LOADER SECTION ====================
+
+function ShowLoader(){    
+    const wrapper=document.querySelector('.popup_wrapper')
+    const popup=document.querySelector('.popup')
+    const loader=document.querySelector('.loader')
+    wrapper.style.display='flex'
+    popup.style.display='none'
+    loader.style.display='block'
+
+}
+
+function HideLoader(){
+    const wrapper=document.querySelector('.popup_wrapper')
+    const loader=document.querySelector('.loader')
+    loader.style.display='none'
+    wrapper.style.display='none';
+}
+
 // ==================== CONSOLE MESSAGE ====================
 // console.log('%cJourney of Greatness', 'color: #D4AF37; font-size: 24px; font-family: Playfair Display, serif;');
 // console.log('%cBegin your spiritual journey with us.', 'color: #F6D6E6; font-size: 14px; font-family: Poppins, sans-serif;');
